@@ -8,6 +8,8 @@ Installs Nginx on RedHat/CentOS, Debian/Ubuntu, Archlinux, FreeBSD or OpenBSD se
 
 This role installs and configures the latest version of Nginx from the Nginx yum repository (on RedHat-based systems), apt (on Debian-based systems), pacman (Archlinux), pkgng (on FreeBSD systems) or pkg_add (on OpenBSD systems). You will likely need to do extra setup work after this role has installed Nginx, like adding your own [virtualhost].conf file inside `/etc/nginx/conf.d/`, describing the location and options to use for your particular website.
 
+See [AGENTS.md](AGENTS.md) for how the role is structured internally and for test/lint commands.
+
 ## Requirements
 
 None.
@@ -150,6 +152,8 @@ Configures Nginx's [`log_format`](http://nginx.org/en/docs/http/ngx_http_log_mod
 
 (For RedHat/CentOS only) Set this to `false` to disable the installation of the `nginx` yum repository. This could be necessary if you want the default OS stable packages, or if you use Satellite.
 
+> `defaults/main.yml` also carries a handful of newer variables not yet written up here — `nginx_package_name`, `nginx_extra_events_options`, `nginx_resolver`, and `nginx_server_names_hash_max_size`. Read the comments in `defaults/main.yml` directly until this section catches up.
+
 ## Overriding configuration templates
 
 If you can't customize via variables because an option isn't exposed, you can override the template used to generate the virtualhost configuration files or the `nginx.conf` file.
@@ -226,6 +230,10 @@ None.
     - hosts: server
       roles:
         - { role: geerlingguy.nginx }
+
+## Testing
+
+This role is tested with Molecule. See [AGENTS.md](AGENTS.md#commands) for the test and lint commands, and [CONTRIBUTING.md](CONTRIBUTING.md) for the PR process.
 
 ## License
 
